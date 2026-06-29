@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Listado de Ventas</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<style>
+
+body{
+    background:#f5f5f5;
+}
+
+.header-hiraoka{
+    background:#D71920;
+    color:white;
+    padding:20px;
+    border-radius:10px 10px 0 0;
+}
+
+.card-section{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0px 2px 8px rgba(0,0,0,.10);
+}
+
+.titulo-seccion{
+    color:#D71920;
+    font-weight:bold;
+    margin-bottom:15px;
+    border-bottom:2px solid #D71920;
+    padding-bottom:5px;
+}
+
+.btn-hiraoka{
+    background:#D71920;
+    color:white;
+    border:none;
+}
+
+.btn-hiraoka:hover{
+    background:#B11217;
+    color:white;
+}
+
+.table thead{
+    background:#D71920;
+    color:white;
+}
+
+.estado-activo{
+    color:green;
+    font-weight:bold;
+}
+
+.estado-anulado{
+    color:red;
+    font-weight:bold;
+}
+
+.nav-hiraoka{
+    background:#e30613;
+    padding:0;
+}
+
+.nav-hiraoka .navbar-brand{
+    color:white !important;
+    font-weight:bold;
+    font-size:24px;
+}
+
+.nav-hiraoka .nav-link{
+    color:white !important;
+    font-weight:500;
+    margin-left:15px;
+}
+
+.nav-hiraoka .nav-link:hover{
+    color:#ffd9d9 !important;
+}
+
+
+/* Efecto hover en menú */
+.menu-hover{
+    transition: all 0.3s ease;
+}
+
+.menu-hover:hover{
+    transform: scale(1.05);
+    color:#ffd9d9 !important;
+}
+
+/* ===== EFECTO DROPDOWN ===== */
+.dropdown-menu{
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    overflow: hidden;
+
+    /* animación base */
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    display: block;
+    visibility: hidden;
+}
+
+/* cuando Bootstrap lo activa */
+.dropdown-menu.show{
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+/* items */
+.dropdown-item{
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover{
+    background:#e30613;
+    color:white;
+    transform: translateX(5px);
+}
+
+.btn-logout{
+    background:#212529;
+    color:white;
+    border:none;
+}
+
+.btn-logout:hover{
+    background:#000;
+    color:white;
+}
+
+
+.btn-logout{
+    background:#212529;
+    color:white;
+    border:none;
+}
+
+.btn-logout:hover{
+    background:#000;
+    color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+	<nav class="navbar navbar-expand-lg nav-hiraoka">
+
+		    <div class="container-fluid">
+
+		        <!-- LOGO -->
+		        <a class="navbar-brand text-white fw-bold"
+		           th:href="@{/inicio/inicioAsesor}">
+		            Hiraoka
+		        </a>
+
+		        <!-- BOTON RESPONSIVE -->
+		        <button class="navbar-toggler"
+		                type="button"
+		                data-bs-toggle="collapse"
+		                data-bs-target="#menuPrincipal">
+
+		            <span class="navbar-toggler-icon"></span>
+
+		        </button>
+
+		        <!-- MENU -->
+		        <div class="collapse navbar-collapse"
+		             id="menuPrincipal">
+
+		            <ul class="navbar-nav me-auto">
+
+		                <!-- INICIO -->
+		                <li class="nav-item">
+
+		                    <a class="nav-link text-white menu-hover"
+		                       th:href="@{/inicio/inicioAsesor}">
+
+		                        Inicio
+
+		                    </a>
+
+		                </li>
+
+		                <!-- VENTA -->
+		                <li class="nav-item dropdown">
+
+		                    <a class="nav-link dropdown-toggle text-white menu-hover"
+		                       href="#"
+		                       role="button"
+		                       data-bs-toggle="dropdown">
+
+		                        Venta
+
+		                    </a>
+
+		                    <ul class="dropdown-menu animate-menu">
+
+		                        <li>
+
+		                            <a class="dropdown-item"
+		                               th:href="@{/venta/nuevo}">
+
+		                                Registrar Venta
+
+		                            </a>
+
+		                        </li>
+
+		                        <li>
+
+		                            <a class="dropdown-item"
+		                               th:href="@{/venta/listado}">
+
+		                                Listado de Ventas
+
+		                            </a>
+
+		                        </li>
+
+		                    </ul>
+
+		                </li>
+
+		                <!-- GARANTIA -->
+		                <li class="nav-item dropdown">
+
+		                    <a class="nav-link dropdown-toggle text-white menu-hover"
+		                       href="#"
+		                       role="button"
+		                       data-bs-toggle="dropdown">
+
+		                        Garantía
+
+		                    </a>
+
+		                    <ul class="dropdown-menu animate-menu">
+
+		                        <li>
+
+		                            <a class="dropdown-item"
+		                               th:href="@{/garantia/nuevo}">
+
+		                                Registrar Garantía
+
+		                            </a>
+
+		                        </li>
+
+		                        <li>
+
+		                            <a class="dropdown-item"
+		                               th:href="@{/garantia/listado}">
+
+		                                Listado de Garantías
+
+		                            </a>
+
+		                        </li>
+								
+															
+
+		                    </ul>
+
+		                </li>
+						
+						<!-- REPORTES -->
+						<li class="nav-item">
+
+						    <a class="nav-link text-white menu-hover"
+						       th:href="@{/reportes}">
+
+						        Reportes
+
+						    </a>
+
+						</li>
+
+		            </ul>
+
+		            <!-- CERRAR SESION -->
+		            <a th:href="@{/logout}"
+		               class="btn btn-dark btn-sm btn-logout">
+
+		                Cerrar Sesión
+
+		            </a>
+
+		        </div>
+
+		    </div>
+
+		</nav>
+
+<!-- CONTENIDO -->
+<div class="container mt-4">
+
+<div class="header-hiraoka">
+<h2>Listado de Ventas</h2>
+</div>
+
+<!-- TABLA -->
+<div class="card-section">
+
+<h4 class="titulo-seccion">
+Ventas Registradas
+</h4>
+
+<div th:if="${mensaje}" class="alert alert-success">
+    <span th:text="${mensaje}"></span>
+</div>
+
+<div th:if="${error}" class="alert alert-danger">
+    <span th:text="${error}"></span>
+</div>
+
+<div class="table-responsive">
+
+<table class="table table-bordered table-hover align-middle">
+
+<thead>
+
+<tr>
+	<th>ID</th>
+	<th>Documento</th>
+	<th>DNI</th>
+	<th>Cliente</th>
+	<th>Fecha</th>
+	<th>Total</th>
+	<th>Método Pago</th>
+	<th>Entrega</th>
+	<th>Estado</th>
+	<th>Acciones</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<th:block th:each="v : ${ventas}">
+
+<tr>
+
+    <td th:text="${v.idVenta}"></td>
+
+    <td>
+        <span th:text="${v.serie}"></span> -
+        <span th:text="${v.numeroDocumento}"></span>
+    </td>
+
+	<td th:text="${v.cliente.dni}"></td>
+	
+    <td>
+        <span th:text="${v.cliente.nombres}"></span>
+        <span th:text="${v.cliente.apellidos}"></span>
+    </td>
+
+    <td th:text="${v.fechaVenta}"></td>
+
+    <td th:text="${v.total}"></td>
+	
+	<td>
+
+	<span th:if="${v.pago.metodoPago=='CONTADO'}">
+	Contado
+	</span>
+
+	<span th:if="${v.pago.metodoPago=='TARJETA'}">
+	Tarjeta
+	</span>
+
+	<span th:if="${v.pago.metodoPago=='TRANSFERENCIA'}">
+	Transferencia
+	</span>
+
+	<span th:if="${v.pago.metodoPago=='BILLETERA'}">
+	Billetera
+	</span>
+
+	<span th:if="${v.pago.metodoPago=='CREDITO_HIRAOKA'}">
+	Crédito Hiraoka
+	</span>
+	
+	<span th:if="${v.pago.metodoPago=='EFECTIVO'}">
+		Efectivo
+		</span>
+
+	</td>
+
+    <td th:text="${v.tipoEntrega}"></td>
+
+    <td>
+        <span th:if="${v.estado=='ACTIVO'}" class="estado-activo">ACTIVO</span>
+        <span th:if="${v.estado=='ANULADO'}" class="estado-anulado">ANULADO</span>
+    </td>
+
+    <td>
+		
+		<button th:if="${v.estado=='ACTIVO'}" type="button" class="btn btn-danger btn-sm" th:onclick="'mostrarPanel(' + ${v.idVenta} + ')'"> 
+			
+		    Anular 
+			
+	    </button>
+		
+        <a th:href="@{/venta/detalle/{id}(id=${v.idVenta})}"
+           class="btn btn-primary btn-sm">
+            Ver Detalle
+        </a>
+		
+		
+    </td>
+
+</tr>
+
+<tr th:id="'panel'+${v.idVenta}" style="display:none;"> 
+	<td colspan="8"> <div class="card border-danger p-3"> 
+		<h5 class="text-danger"> Autorización del Administrador </h5> 
+		<form th:action="@{/venta/anular}" method="post"> 
+			<input type="hidden" name="idVenta" th:value="${v.idVenta}"> 
+			<div class="row">
+				 <div class="col-md-4"> 
+					<label>Usuario Administrador</label> 
+					<input type="text" name="usuario" class="form-control" required> 
+				</div> 
+				<div class="col-md-4"> 
+					<label>Contraseña</label> 
+					<input type="password" name="clave" class="form-control" required> 
+				</div> <div class="col-md-4 d-flex align-items-end"> 
+					<button class="btn btn-danger"> 
+						Confirmar Anulación 
+					</button> </div> 
+				</div> 
+			</form> 
+		</div> 
+	</td> 
+</tr>
+
+</th:block>
+
+</tbody>
+
+</table>
+
+</div>
+
+<!-- BOTÓN -->
+<div class="mt-3 text-end">
+
+<a th:href="@{/venta/nuevo}" class="btn btn-hiraoka">
+Registrar Nueva Venta
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<script> 
+function mostrarPanel(id){ 
+	let panel = document.getElementById("panel"+id); 
+	if(panel.style.display=="none"){ 
+		panel.style.display="table-row"; 
+	}else{ panel.style.display="none"; 
+		
+	} 
+	
+	} 
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Gestión de Garantías Hiraoka</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+<style>
+
+body{
+    background:#f5f5f5;
+}
+
+.header-hiraoka{
+    background:#D71920;
+    color:white;
+    padding:20px;
+    border-radius:10px 10px 0 0;
+}
+
+.card-section{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0px 2px 8px rgba(0,0,0,.10);
+}
+
+.titulo-seccion{
+    color:#D71920;
+    font-weight:bold;
+    margin-bottom:15px;
+    border-bottom:2px solid #D71920;
+    padding-bottom:5px;
+}
+
+.btn-hiraoka{
+    background:#D71920;
+    color:white;
+    border:none;
+}
+
+.btn-hiraoka:hover{
+    background:#B11217;
+    color:white;
+}
+
+.table thead{
+    background:#D71920;
+    color:white;
+}
+
+.totales{
+    border:2px solid #D71920;
+    border-radius:10px;
+    padding:15px;
+    background:white;
+}
+
+.nav-hiraoka{
+    background:#e30613;
+    padding:0;
+}
+
+.nav-hiraoka .navbar-brand{
+    color:white !important;
+    font-weight:bold;
+    font-size:24px;
+}
+
+.nav-hiraoka .nav-link{
+    color:white !important;
+    font-weight:500;
+    margin-left:15px;
+}
+
+.nav-hiraoka .nav-link:hover{
+    color:#ffd9d9 !important;
+}
+
+/* Efecto hover en menú */
+.menu-hover{
+    transition: all 0.3s ease;
+}
+
+.menu-hover:hover{
+    transform: scale(1.05);
+    color:#ffd9d9 !important;
+}
+
+/* ===== EFECTO DROPDOWN ===== */
+.dropdown-menu{
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    overflow: hidden;
+
+    /* animación base */
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    display: block;
+    visibility: hidden;
+}
+
+/* cuando Bootstrap lo activa */
+.dropdown-menu.show{
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+/* items */
+.dropdown-item{
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover{
+    background:#e30613;
+    color:white;
+    transform: translateX(5px);
+}
+
+
+.btn-logout{
+    background:#212529;
+    color:white;
+    border:none;
+}
+
+.btn-logout:hover{
+    background:#000;
+    color:white;
+}
+
+.hero-hiraoka{
+    background: linear-gradient(
+        135deg,
+        #e30613,
+        #b11217
+    );
+
+    color:white;
+
+    padding:60px 40px;
+
+    text-align:center;
+
+    border-radius:0 0 15px 15px;
+
+    margin-bottom:30px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.hero-hiraoka h1{
+    font-size:42px;
+    font-weight:bold;
+}
+
+.hero-hiraoka p{
+    font-size:18px;
+    margin-top:10px;
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+	<nav class="navbar navbar-expand-lg nav-hiraoka">
+
+	    <div class="container-fluid">
+
+	        <!-- LOGO -->
+	        <a class="navbar-brand text-white fw-bold"
+	           th:href="@{/inicio/inicioAsesor}">
+	            Hiraoka
+	        </a>
+
+	        <!-- BOTON RESPONSIVE -->
+	        <button class="navbar-toggler"
+	                type="button"
+	                data-bs-toggle="collapse"
+	                data-bs-target="#menuPrincipal">
+
+	            <span class="navbar-toggler-icon"></span>
+
+	        </button>
+
+	        <!-- MENU -->
+	        <div class="collapse navbar-collapse"
+	             id="menuPrincipal">
+
+	            <ul class="navbar-nav me-auto">
+
+	                <!-- INICIO -->
+	                <li class="nav-item">
+
+	                    <a class="nav-link text-white menu-hover"
+	                       th:href="@{/inicio/inicioAsesor}">
+
+	                        Inicio
+
+	                    </a>
+
+	                </li>
+
+	                <!-- VENTA -->
+	                <li class="nav-item dropdown">
+
+	                    <a class="nav-link dropdown-toggle text-white menu-hover"
+	                       href="#"
+	                       role="button"
+	                       data-bs-toggle="dropdown">
+
+	                        Venta
+
+	                    </a>
+
+	                    <ul class="dropdown-menu animate-menu">
+
+	                        <li>
+
+	                            <a class="dropdown-item"
+	                               th:href="@{/venta/nuevo}">
+
+	                                Registrar Venta
+
+	                            </a>
+
+	                        </li>
+
+	                        <li>
+
+	                            <a class="dropdown-item"
+	                               th:href="@{/venta/listado}">
+
+	                                Listado de Ventas
+
+	                            </a>
+
+	                        </li>
+
+	                    </ul>
+
+	                </li>
+
+	                <!-- GARANTIA -->
+	                <li class="nav-item dropdown">
+
+	                    <a class="nav-link dropdown-toggle text-white menu-hover"
+	                       href="#"
+	                       role="button"
+	                       data-bs-toggle="dropdown">
+
+	                        Garantía
+
+	                    </a>
+
+	                    <ul class="dropdown-menu animate-menu">
+
+	                        <li>
+
+	                            <a class="dropdown-item"
+	                               th:href="@{/garantia/nuevo}">
+
+	                                Registrar Garantía
+
+	                            </a>
+
+	                        </li>
+
+	                        <li>
+
+	                            <a class="dropdown-item"
+	                               th:href="@{/garantia/listado}">
+
+	                                Listado de Garantías
+
+	                            </a>
+
+	                        </li>
+							
+														
+
+	                    </ul>
+
+	                </li>
+					
+					<!-- REPORTES -->
+					<li class="nav-item">
+
+					    <a class="nav-link text-white menu-hover"
+					       th:href="@{/reportes}">
+
+					        Reportes
+
+					    </a>
+
+					</li>
+
+	            </ul>
+
+	            <!-- CERRAR SESION -->
+	            <a th:href="@{/logout}"
+	               class="btn btn-dark btn-sm btn-logout">
+
+	                Cerrar Sesión
+
+	            </a>
+
+	        </div>
+
+	    </div>
+
+	</nav>
+	
+	
+	<div class="hero-hiraoka">
+
+	    <h1>
+	        Sistema de Ventas y Garantías Hiraoka
+	    </h1>
+
+	    <p>
+	        Gestión eficiente de ventas, comprobantes y garantías de productos.
+	    </p>
+
+	    <div class="mt-3">
+
+	        <a th:href="@{/venta/nuevo}"
+	           class="btn btn-light me-2">
+
+	            Registrar Venta
+
+	        </a>
+
+	        <a th:href="@{/garantia/nuevo}"
+	           class="btn btn-outline-light">
+
+	            Registrar Garantía
+
+	        </a>
+
+	    </div>
+
+	</div>
+
+	<div class="container mt-4">
+
+	    <!-- INFORMACIÓN USUARIO -->
+
+	    <div class="card-section">
+
+	        <div class="row align-items-center">
+
+	            <div class="col-md-6">
+
+	                <strong>Usuario:</strong>
+	                Asesor de Ventas
+
+	            </div>
+
+	            <div class="col-md-6 text-end">
+
+	                <strong>Fecha:</strong>
+
+	                <span th:text="${#temporals.format(#temporals.createNow(),'dd/MM/yyyy')}"></span>
+
+	            </div>
+
+	        </div>
+
+	    </div>
+
+	    <!-- ESTADÍSTICAS PRINCIPALES -->
+
+	    <div class="row">
+
+	        <div class="col-md-4">
+
+	            <div class="card-section text-center">
+
+	                <h1 th:text="${ventasHoy}">
+	                    0
+	                </h1>
+
+	                <h5>
+	                    Ventas Hoy
+	                </h5>
+
+	            </div>
+
+	        </div>
+
+	        <div class="col-md-4">
+
+	            <div class="card-section text-center">
+
+	                <h1>
+
+	                    S/
+
+	                    <span th:text="${#numbers.formatDecimal(ingresosHoy, 1, 2)}">
+	                        0.00
+	                    </span>
+
+	                </h1>
+
+	                <h5>
+	                    Ingresos Hoy
+	                </h5>
+
+	            </div>
+
+	        </div>
+
+	        <div class="col-md-4">
+
+	            <div class="card-section text-center">
+
+	                <h1 th:text="${garantiasHoy}">
+	                    0
+	                </h1>
+
+	                <h5>
+	                    Garantías Hoy
+	                </h5>
+
+	            </div>
+
+	        </div>
+
+	    </div>
+
+	    <!-- PANEL OPERATIVO -->
+
+	    <div class="card-section">
+
+	        <h4 class="titulo-seccion">
+
+	            Panel Operativo
+
+	        </h4>
+
+	        <div class="row text-center">
+
+	            <div class="col-md-3">
+
+	                <div class="border rounded p-3">
+
+	                    <h2 th:text="${ventasHoy}">
+	                        0
+	                    </h2>
+
+	                    <small>
+	                        Ventas Registradas Hoy
+	                    </small>
+
+	                </div>
+
+	            </div>
+
+	            <div class="col-md-3">
+
+	                <div class="border rounded p-3">
+
+	                    <h2 th:text="${garantiasHoy}">
+	                        0
+	                    </h2>
+
+	                    <small>
+	                        Garantías Registradas Hoy
+	                    </small>
+
+	                </div>
+
+	            </div>
+
+	            <div class="col-md-3">
+
+	                <div class="border rounded p-3">
+
+	                    <h2 th:text="${totalVentas}">
+	                        0
+	                    </h2>
+
+	                    <small>
+	                        Ventas Totales
+	                    </small>
+
+	                </div>
+
+	            </div>
+
+	            <div class="col-md-3">
+
+	                <div class="border rounded p-3">
+
+	                    <h2 th:text="${totalGarantias}">
+	                        0
+	                    </h2>
+
+	                    <small>
+	                        Garantías Totales
+	                    </small>
+
+	                </div>
+
+	            </div>
+
+	        </div>
+
+	    </div>
+
+	    <!-- CARRUSEL -->
+
+	    <div class="card-section">
+
+	        <h4 class="titulo-seccion">
+
+	            Actividad Comercial Hiraoka
+
+	        </h4>
+
+	        <div id="carouselHiraoka"
+	             class="carousel slide"
+	             data-bs-ride="carousel"
+	             data-bs-interval="1700">
+
+	            <div class="carousel-inner">
+
+	                <div class="carousel-item active">
+
+	                    <img src="/img/banner1.jpg"
+	                         class="d-block w-100"
+	                         style="height:350px;object-fit:cover;">
+
+	                </div>
+
+	                <div class="carousel-item">
+
+	                    <img src="/img/banner2.jpg"
+	                         class="d-block w-100"
+	                         style="height:350px;object-fit:cover;">
+
+	                </div>
+
+	                <div class="carousel-item">
+
+	                    <img src="/img/banner3.jpg"
+	                         class="d-block w-100"
+	                         style="height:350px;object-fit:cover;">
+
+	                </div>
+
+	            </div>
+
+	        </div>
+
+	    </div>
+
+	    <!-- ÚLTIMOS MOVIMIENTOS -->
+
+	    <div class="row">
+
+	        <div class="col-md-6">
+
+	            <div class="card-section">
+
+	                <h4 class="titulo-seccion">
+
+	                    Últimas Ventas
+
+	                </h4>
+
+	                <table class="table table-hover">
+
+	                    <thead>
+
+	                        <tr>
+
+	                            <th>Documento</th>
+	                            <th>Total</th>
+
+	                        </tr>
+
+	                    </thead>
+
+	                    <tbody>
+
+	                        <tr th:each="v : ${ultimasVentas}">
+
+								<td>
+								        <span th:text="${v.serie}"></span> -
+								        <span th:text="${v.numeroDocumento}"></span>
+								</td>
+
+	                            <td>
+
+	                                S/
+
+	                                <span th:text="${v.total}"></span>
+
+	                            </td>
+
+	                        </tr>
+
+	                    </tbody>
+
+	                </table>
+
+	            </div>
+
+	        </div>
+
+	        <div class="col-md-6">
+
+	            <div class="card-section">
+
+	                <h4 class="titulo-seccion">
+
+	                    Últimas Garantías
+
+	                </h4>
+
+	                <table class="table table-hover">
+
+	                    <thead>
+
+	                        <tr>
+
+	                            <th>Código</th>
+	                            <th>Estado</th>
+
+	                        </tr>
+
+	                    </thead>
+
+	                    <tbody>
+
+	                        <tr th:each="g : ${ultimasGarantias}">
+
+	                            <td th:text="${g.codigo}"></td>
+
+	                            <td>
+
+	                                <span class="badge bg-warning"
+	                                      th:if="${g.estado=='REGISTRADA'}">
+
+	                                    REGISTRADA
+
+	                                </span>
+
+	                                <span class="badge bg-primary"
+	                                      th:if="${g.estado=='EN PROCESO'}">
+
+	                                    EN PROCESO
+
+	                                </span>
+
+	                                <span class="badge bg-success"
+	                                      th:if="${g.estado=='FINALIZADA'}">
+
+	                                    FINALIZADA
+
+	                                </span>
+
+	                            </td>
+
+	                        </tr>
+
+	                    </tbody>
+
+	                </table>
+
+	            </div>
+
+	        </div>
+
+	    </div>
+
+	</div>
+
+	<footer class="text-center mt-4 mb-3">
+
+	    <small>
+
+	        Sistema de Ventas y Garantías Hiraoka © 2026
+
+	    </small>
+
+	</footer>
+	
+	
+				
+				
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
+
+

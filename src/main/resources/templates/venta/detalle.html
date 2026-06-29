@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<title>Detalle de Venta</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#f5f5f5;
+}
+
+.nav-hiraoka{
+    background:#e30613;
+}
+
+.nav-hiraoka .navbar-brand{
+    color:white !important;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.nav-hiraoka .nav-link{
+    color:white !important;
+    font-weight:500;
+}
+
+.nav-hiraoka .nav-link:hover{
+    color:#ffd9d9 !important;
+}
+
+/* Efecto hover en menú */
+.menu-hover{
+    transition: all 0.3s ease;
+}
+
+.menu-hover:hover{
+    transform: scale(1.05);
+    color:#ffd9d9 !important;
+}
+
+/* ===== EFECTO DROPDOWN ===== */
+.dropdown-menu{
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    overflow: hidden;
+
+    /* animación base */
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s ease;
+    display: block;
+    visibility: hidden;
+}
+
+/* cuando Bootstrap lo activa */
+.dropdown-menu.show{
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+/* items */
+.dropdown-item{
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover{
+    background:#e30613;
+    color:white;
+    transform: translateX(5px);
+}
+
+
+.btn-logout{
+    background:#212529;
+    color:white;
+}
+
+.btn-logout:hover{
+    background:black;
+    color:white;
+}
+
+.card-section{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.titulo-seccion{
+    color:#e30613;
+    font-weight:bold;
+    border-bottom:2px solid #e30613;
+    padding-bottom:10px;
+    margin-bottom:20px;
+}
+
+.table thead{
+    background:#e30613;
+    color:white;
+}
+
+.total-box{
+    background:#f8f9fa;
+    border:1px solid #ddd;
+    padding:20px;
+    border-radius:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+	<nav class="navbar navbar-expand-lg nav-hiraoka">
+
+		    <div class="container-fluid">
+
+		        <!-- LOGO -->
+		        <a class="navbar-brand text-white fw-bold"
+		           th:href="@{/inicio/inicioAsesor}">
+		            Hiraoka
+		        </a>
+
+		        <!-- BOTON RESPONSIVE -->
+		        <button class="navbar-toggler"
+		                type="button"
+		                data-bs-toggle="collapse"
+		                data-bs-target="#menuPrincipal">
+
+		            <span class="navbar-toggler-icon"></span>
+
+		        </button>
+
+		        <!-- MENU -->
+		        <div class="collapse navbar-collapse"
+		             id="menuPrincipal">
+
+		            <ul class="navbar-nav me-auto">
+
+		                <!-- INICIO -->
+		                <li class="nav-item">
+
+		                    <a class="nav-link text-white menu-hover"
+		                       th:href="@{/inicio/inicioAsesor}">
+
+		                        Inicio
+
+		                    </a>
+
+		                </li>
+
+		                <!-- VENTA -->
+		                <li class="nav-item dropdown">
+
+		                    <a class="nav-link dropdown-toggle text-white menu-hover"
+		                       href="#"
+		                       role="button"
+		                       data-bs-toggle="dropdown">
+
+		                        Venta
+
+		                    </a>
+
+		                    <ul class="dropdown-menu animate-menu">
+
+		                        <li>
+
+		                            <a class="dropdown-item"
+		                               th:href="@{/venta/nuevo}">
+
+		                                Registrar Venta
+
+		                            </a>
+
+		                        </li>
+
+		                        <li>
+
+		                            <a class="dropdown-item"
+		                               th:href="@{/venta/listado}">
+
+		                                Listado de Ventas
+
+		                            </a>
+
+		                        </li>
+
+		                    </ul>
+
+		                </li>
+
+		                <!-- GARANTIA -->
+		                <li class="nav-item dropdown">
+
+		                    <a class="nav-link dropdown-toggle text-white menu-hover"
+		                       href="#"
+		                       role="button"
+		                       data-bs-toggle="dropdown">
+
+		                        Garantía
+
+		                    </a>
+
+		                    <ul class="dropdown-menu animate-menu">
+
+		                        <li>
+
+		                            <a class="dropdown-item"
+		                               th:href="@{/garantia/nuevo}">
+
+		                                Registrar Garantía
+
+		                            </a>
+
+		                        </li>
+
+		                        <li>
+
+		                            <a class="dropdown-item"
+		                               th:href="@{/garantia/listado}">
+
+		                                Listado de Garantías
+
+		                            </a>
+
+		                        </li>
+								
+															
+
+		                    </ul>
+
+		                </li>
+						
+						<!-- REPORTES -->
+						<li class="nav-item">
+
+						    <a class="nav-link text-white menu-hover"
+						       th:href="@{/reportes}">
+
+						        Reportes
+
+						    </a>
+
+						</li>
+
+		            </ul>
+
+		            <!-- CERRAR SESION -->
+		            <a th:href="@{/logout}"
+		               class="btn btn-dark btn-sm btn-logout">
+
+		                Cerrar Sesión
+
+		            </a>
+
+		        </div>
+
+		    </div>
+
+		</nav>
+	
+	
+<div class="container mt-4">
+
+
+<div class="card-section">
+
+    <h4 class="titulo-seccion">
+        Datos de la Venta
+    </h4>
+
+    <div class="row">
+
+        <div class="col-md-3">
+
+            <label>Tipo Documento</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:value="${venta.tipoDocumento}"
+                   readonly>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <label>Serie</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:value="${venta.serie}"
+                   readonly>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <label>Número</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:value="${venta.numeroDocumento}"
+                   readonly>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <label>Estado</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:value="${venta.estado}"
+                   readonly>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <label>Cliente</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:value="${venta.cliente.nombres + ' ' + venta.cliente.apellidos}"
+                   readonly>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <label>Asesor</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:value="${venta.asesor.nombres + ' ' + venta.asesor.apellidos}"
+                   readonly>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <label>Fecha Venta</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:value="${venta.fechaVenta}"
+                   readonly>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <label>Fecha Emisión</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:value="${venta.fechaEmision}"
+                   readonly>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <label>Fecha Vencimiento</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:value="${venta.fechaVencimiento}"
+                   readonly>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="row">
+
+		<div class="col-md-6">
+
+		    <label>Método de Pago</label>
+
+		    <input type="text"
+		           class="form-control"
+		           th:value="${venta.pago.metodoPago}"
+		           readonly>
+
+		</div>
+		
+		
+
+        <div class="col-md-6">
+
+            <label>Tipo Entrega</label>
+
+            <input type="text"
+                   class="form-control"
+                   th:value="${venta.tipoEntrega}"
+                   readonly>
+
+        </div>
+		
+		<div class="col-md-12 mt-4">
+
+		    <h5 class="titulo-seccion">
+		        Información del Pago
+		    </h5>
+
+		</div>
+		
+		<div class="row"
+		     th:if="${venta.pago.metodoPago=='TARJETA'}">
+
+		    <div class="col-md-4">
+
+		        <label>Tipo Tarjeta</label>
+
+		        <input
+		            class="form-control"
+		            th:value="${venta.pago.tipoTarjeta}"
+		            readonly>
+
+		    </div>
+
+		    <div class="col-md-4">
+
+		        <label>Banco</label>
+
+		        <input
+		            class="form-control"
+		            th:value="${venta.pago.banco}"
+		            readonly>
+
+		    </div>
+
+		    <div class="col-md-4">
+
+		        <label>Cuotas</label>
+
+		        <input
+		            class="form-control"
+		            th:value="${venta.pago.numeroCuotas}"
+		            readonly>
+
+		    </div>
+
+		</div>
+		
+		<div class="row"
+		     th:if="${venta.pago.metodoPago=='TRANSFERENCIA'}">
+
+		    <div class="col-md-6">
+
+		        <label>Banco</label>
+
+		        <input
+		            class="form-control"
+		            th:value="${venta.pago.banco}"
+		            readonly>
+
+		    </div>
+
+		    <div class="col-md-6">
+
+		        <label>N° Operación</label>
+
+		        <input
+		            class="form-control"
+		            th:value="${venta.pago.numeroOperacion}"
+		            readonly>
+
+		    </div>
+
+		</div>
+		
+		<div class="row"
+		     th:if="${venta.pago.metodoPago=='BILLETERA'}">
+
+		    <div class="col-md-6">
+
+		        <label>Billetera</label>
+
+		        <input
+		            class="form-control"
+		            th:value="${venta.pago.tipoBilletera}"
+		            readonly>
+
+		    </div>
+
+		    <div class="col-md-6">
+
+		        <label>N° Operación</label>
+
+		        <input
+		            class="form-control"
+		            th:value="${venta.pago.numeroOperacion}"
+		            readonly>
+
+		    </div>
+
+		</div>
+		
+		<div class="row"
+		     th:if="${venta.pago.metodoPago=='CREDITO_HIRAOKA'}">
+
+		    <div class="col-md-3">
+
+		        <label>Total Venta</label>
+
+		        <input class="form-control"
+		               th:value="${venta.total}"
+		               readonly>
+
+		    </div>
+
+		    <div class="col-md-3">
+
+		        <label>Cuota Inicial</label>
+
+		        <input class="form-control"
+		               th:value="${venta.pago.cuotaInicial}"
+		               readonly>
+
+		    </div>
+
+		    <div class="col-md-3">
+
+		        <label>Plazo</label>
+
+		        <input class="form-control"
+		               th:value="${venta.pago.plazoMeses + ' meses'}"
+		               readonly>
+
+		    </div>
+
+		    <div class="col-md-3">
+
+		        <label>N° Cuotas</label>
+
+		        <input class="form-control"
+		               th:value="${venta.pago.numeroCuotas}"
+		               readonly>
+
+		    </div>
+
+		</div>
+
+		<br>
+
+		<div class="row"
+		     th:if="${venta.pago.metodoPago=='CREDITO_HIRAOKA'}">
+
+		    <div class="col-md-4">
+
+		        <label>Saldo Financiado</label>
+
+		        <input class="form-control"
+		               th:value="${venta.total - venta.pago.cuotaInicial}"
+		               readonly>
+
+		    </div>
+
+		    <div class="col-md-4">
+
+		        <label>Monto por Cuota</label>
+
+		        <input class="form-control"
+		               th:value="${venta.pago.montoCuota}"
+		               readonly>
+
+		    </div>
+
+		</div>
+		
+		
+		<div class="col-md-12 mt-3"
+		     th:if="${venta.tipoEntrega == 'Delivery'}">
+
+		    <h5 class="titulo-seccion">
+		        Datos de la Entrega
+		    </h5>
+
+		    <div class="row">
+
+		        <div class="col-md-8">
+
+		            <label>Dirección de Entrega</label>
+
+		            <input type="text"
+		                   class="form-control"
+		                   th:value="${venta.direccionEntrega}"
+		                   readonly>
+
+		        </div>
+
+		        <div class="col-md-4">
+
+		            <label>Referencia</label>
+
+		            <input type="text"
+		                   class="form-control"
+		                   th:value="${venta.referenciaEntrega}"
+		                   readonly>
+
+		        </div>
+
+		    </div>
+
+		</div>
+		
+		
+
+    </div>
+
+    <br>
+
+    <div class="row">
+
+        <div class="col-md-12">
+
+            <label>Observaciones</label>
+
+            <textarea class="form-control"
+                      rows="3"
+                      readonly
+                      th:text="${venta.observaciones}">
+            </textarea>
+
+        </div>
+		
+
+    </div>
+
+</div>
+
+<div class="card-section">
+
+    <h4 class="titulo-seccion">
+        Productos Vendidos
+    </h4>
+
+    <table class="table table-bordered table-hover">
+
+        <thead>
+
+            <tr>
+
+				<th>Producto</th>
+
+				<th>Garantía Fábrica</th>
+
+				 <th>Garantía Extendida</th>
+
+				 <th>Costo Garantía</th>
+
+				 <th>Cantidad</th>
+
+				 <th>Precio Unitario</th>
+
+				 <th>Subtotal</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+			<tr th:each="d : ${detalles}">
+
+			    <td th:text="${d.producto.nombre}"></td>
+
+			    <td th:text="${d.producto.garantiaMeses + ' meses'}"></td>
+
+			    <td>
+
+			        <span th:if="${d.garantiaExtendidaMeses > 0}"
+			              th:text="${d.garantiaExtendidaMeses + ' meses'}">
+			        </span>
+
+			        <span th:if="${d.garantiaExtendidaMeses == 0}">
+			            Sin garantía
+			        </span>
+
+			    </td>
+
+			    <td th:text="${d.costoGarantia}"></td>
+
+			    <td th:text="${d.cantidad}"></td>
+
+			    <td th:text="${d.precioUnitario}"></td>
+
+			    <td th:text="${d.subtotal}"></td>
+
+			</tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<div class="card-section">
+
+    <div class="row">
+
+        <div class="col-md-8"></div>
+
+        <div class="col-md-4">
+
+            <div class="total-box">
+
+                <h5>
+                    Resumen de Totales
+                </h5>
+
+                <hr>
+
+                <p>
+
+                    <strong>Subtotal:</strong>
+
+                    <span th:text="${venta.subtotal}"></span>
+
+                </p>
+
+                <p>
+
+                    <strong>IGV:</strong>
+
+                    <span th:text="${venta.igv}"></span>
+
+                </p>
+
+                <p>
+
+                    <strong>Total:</strong>
+
+                    <span th:text="${venta.total}"></span>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <a th:href="@{/venta/listado}"
+       class="btn btn-secondary">
+
+        Volver al Listado
+
+    </a>
+	
+	<a th:href="@{/venta/pdf/{id}(id=${venta.idVenta})}"
+	   class="btn btn-danger">
+
+	   Descargar PDF
+
+	</a>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
